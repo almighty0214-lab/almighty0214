@@ -1,11 +1,14 @@
 services:
   - type: web
-    name: infection-tag-cloud
-    runtime: docker
+    name: infection-tag-play
+    runtime: node
     region: singapore
     plan: free
     numInstances: 1
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    buildCommand: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+    startCommand: node start.mjs
     healthCheckPath: /healthz
     autoDeployTrigger: off
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0

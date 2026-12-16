@@ -1,5 +1,9 @@
 # 感染鬼抓人雲端版
 
+正式遊戲：https://infection-tag-play.onrender.com/
+
+已於 Render 新加坡以 Node.js 24.24.0、Free 單一實例部署。公開網址已驗證雙人入房、開局倒數及 QR Code；50 人已完成本機自動測試，尚未完成雲端 50 人效能測試。
+
 部署後，玩家可使用各自的行動網路加入同一房間。房主開啟公開 HTTPS 網址建立房間，按右上角房間按鈕顯示 QR Code。玩家掃碼後輸入暱稱，再按加入。
 
 ## 已包含的功能
@@ -12,14 +16,14 @@
 
 ## 部署到 Render
 
-此目錄可作為 Git 儲存庫根目錄。內附 render.yaml，指定新加坡、Docker、單一實例、/healthz 健康檢查。預設 free 方案供初次部署驗證，正式活動前請在實際主機跑 50 人測試，再依結果選擇運算方案。付費方案須由帳號持有人確認費用。
+此目錄可作為 Git 儲存庫根目錄。內附 render.yaml，指定新加坡、Node.js、單一實例、/healthz 健康檢查。預設 free 方案供初次部署驗證，正式活動前請在實際主機跑 50 人測試，再依結果選擇運算方案。付費方案須由帳號持有人確認費用。
 
 1. 將此資料夾的內容推送到你可供 Render 存取的 Git 儲存庫。
 2. 在 Render 選擇 New → Blueprint，連接該儲存庫並套用 render.yaml。
 3. 部署成功後使用 Render 回傳的 HTTPS 網址開房。
 4. 兩支手機分別使用各自的行動網路，驗證掃碼、入房與開局，再做 50 人同房測試。
 
-也可以建立 Web Service，選取 Docker 和此目錄內的 Dockerfile。將服務維持單一實例。平台會提供 PORT，程式會自動採用。
+也可以建立 Web Service，Language 選 Node，Build Command 設為 `npm ci --omit=dev --ignore-scripts --no-audit --no-fund`，Start Command 設為 `node start.mjs`，環境變數 NODE_VERSION 設為 24.24.0，Health Check Path 設為 /healthz。將服務維持單一實例。平台會提供 PORT，程式會自動採用。Dockerfile 保留供其他平台使用。
 
 ## 本機驗證
 
