@@ -1,0 +1,17 @@
+{
+  "name": "infection-tag-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "socket.io": "4.8.3",
+    "zod": "4.4.3"
+  },
+  "scripts": {
+    "start": "node start.mjs"
+  }
+}

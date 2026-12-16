@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: infection-tag-cloud
+    runtime: docker
+    region: singapore
+    plan: free
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: off

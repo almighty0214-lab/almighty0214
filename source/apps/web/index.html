@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08131e" />
+    <meta
+      name="description"
+      content="最多 50 人同房的即時感染鬼抓人。建立房間，邀請朋友一起逃生。"
+    />
+    <title>感染鬼抓人</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="遊戲地圖"></canvas>
+    <div id="hud" class="hidden">
+      <header class="game-bar">
+        <div id="scoreboard" class="game-stat"></div>
+        <div class="game-stat round-clock">
+          <span id="round-label">本局剩餘</span>
+          <strong id="timer" role="timer" aria-label="本局剩餘時間">—</strong>
+        </div>
+        <button
+          id="room-code"
+          class="code-btn"
+          title="顯示邀請 QR Code"
+          aria-haspopup="dialog"
+        ></button>
+      </header>
+      <div id="spectator" class="spectator hidden">觀戰中・下一局加入</div>
+      <div id="banner" class="banner hidden"></div>
+      <div id="stamina-wrap" class="stamina">
+        <span id="stamina-label">體力</span>
+        <div><i id="stamina-bar"></i></div>
+      </div>
+      <div id="controls-hint" class="controls-hint">方向鍵／WASD 移動 · Shift／空白鍵衝刺</div>
+    </div>
+    <div id="joy-base" class="joy-base hidden" aria-hidden="true">
+      <div id="joy-thumb" class="joy-thumb"></div>
+    </div>
+    <button id="btn-sprint" class="sprint hidden">衝刺</button>
+
+    <div id="podium" class="overlay hidden">
+      <section class="panel results">
+        <div class="eyebrow">回合結算</div>
+        <h2 id="podium-title"></h2>
+        <p class="muted">存活時間排名</p>
+        <ol id="podium-list"></ol>
+        <p id="podium-note" class="muted"></p>
+        <div id="rematch-mode" class="hidden"></div>
+        <button id="btn-rematch" class="primary hidden">再玩一局</button>
+      </section>
+    </div>
+
+    <dialog id="room-share" class="panel share-dialog" aria-labelledby="share-title">
+      <header class="share-header">
+        <h2 id="share-title">掃碼加入房間</h2>
+        <form method="dialog"><button class="secondary" aria-label="關閉分享">關閉</button></form>
+      </header>
+      <div id="share-network" class="hidden">
+        <label for="share-network-choice">玩家連線的網路</label>
+        <select id="share-network-choice"></select>
+        <label id="share-custom-label" for="share-custom" class="hidden">主機的區網 IP</label>
+        <input
+          id="share-custom"
+          class="hidden"
+          placeholder="例如 192.168.1.20"
+          inputmode="decimal"
+        />
+      </div>
+      <img id="share-qr" class="hidden" alt="加入房間的 QR Code" />
+      <p id="share-hint" class="muted" aria-live="polite"></p>
+      <div class="share-link">
+        <input id="share-url" readonly aria-label="房間邀請網址" />
+        <button id="share-copy" class="secondary">複製連結</button>
+      </div>
+    </dialog>
+
+    <div id="menu" class="overlay menu">
+      <main class="panel lobby">
+        <div class="lobby-top">
+          <span class="eyebrow"><i></i> 即時團體遊戲</span><span class="capacity">2–50 人</span>
+        </div>
+        <div class="emblem" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h1>感染<span>鬼抓人</span></h1>
+        <p class="lede">跑過掩體，躲過鬼隊。<br />一旦被抓，你也會加入追捕。</p>
+        <label for="nickname">你的暱稱</label>
+        <input id="nickname" maxlength="16" autocomplete="off" placeholder="輸入暱稱" />
+        <button id="btn-create" class="primary">建立房間</button>
+        <div class="divider"><span></span>已有房間碼<span></span></div>
+        <div class="join-row">
+          <input
+            id="code"
+            maxlength="4"
+            autocomplete="off"
+            placeholder="ABCD"
+            aria-label="四碼房間碼"
+          />
+          <button id="btn-join" class="secondary">加入房間</button>
+        </div>
+        <p id="menu-error" role="alert" class="error hidden"></p>
+        <p class="lobby-foot">手機拖曳移動 · 電腦使用方向鍵或 WASD</p>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

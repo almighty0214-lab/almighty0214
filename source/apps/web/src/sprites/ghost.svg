@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cloak" x1="0%" y1="0%" x2="20%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff0ee"/>
+      <stop offset=".47" stop-color="#ff8da8"/>
+      <stop offset="1" stop-color="#db4386"/>
+    </linearGradient>
+  </defs>
+  <path d="M13 37 5 32l5 15 11 3m26-13 12-5-6 15-11 3" fill="#e55291" stroke="#4d1940" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M11 51V33C11 22 18 14 26 11L29 3l10 9c9 3 15 11 15 21v18c0 5-4 7-7 4l-5-4-7 7a4 4 0 0 1-6 0l-7-7-5 4c-3 3-6 1-6-4Z"
+    fill="url(#cloak)" stroke="#531941" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M17 30c1-7 6-12 11-14" fill="none" stroke="#fff2f2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M18 33c0-7 6-11 14-11s14 4 14 11c0 8-6 13-14 13s-14-5-14-13Z" fill="#3d143a"/>
+  <path d="m22 29 8 4v3h-8zm20 0-8 4v3h8z" fill="#fff197"/>
+  <path d="M29 41q3-3 6 0" fill="none" stroke="#ffb5cb" stroke-width="2" stroke-linecap="round"/>
+</svg>
